@@ -1,0 +1,16 @@
+services:
+  user-api:
+    build: .
+    container_name: secure-user-management-api
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      JWT_SECRET: change_this_secret_in_production
+      JWT_EXPIRES_IN: 1h
+      DB_FILE: ./data/app.db
+    volumes:
+      - user_api_data:/app/data
+
+volumes:
+  user_api_data:
